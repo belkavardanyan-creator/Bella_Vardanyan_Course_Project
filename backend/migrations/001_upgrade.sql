@@ -1,0 +1,22 @@
+USE proconnect;
+
+ALTER TABLE users
+  ADD COLUMN IF NOT EXISTS title VARCHAR(200) NULL,
+  ADD COLUMN IF NOT EXISTS profession VARCHAR(120) NULL,
+  ADD COLUMN IF NOT EXISTS location VARCHAR(180) NULL,
+  ADD COLUMN IF NOT EXISTS bio TEXT NULL,
+  ADD COLUMN IF NOT EXISTS avatar_url VARCHAR(500) NULL,
+  ADD COLUMN IF NOT EXISTS open_to TEXT NULL;
+
+CREATE TABLE IF NOT EXISTS messages (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  professional_id INT UNSIGNED NOT NULL,
+  body TEXT NOT NULL,
+  is_from_user TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_messages_thread (user_id, professional_id),
+  CONSTRAINT fk_messages_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_messages_professional FOREIGN KEY (professional_id) REFERENCES professionals(id) ON DELETE CASCADE
+);
